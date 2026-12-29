@@ -1,0 +1,13 @@
+import { randomBytes } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+const file = path.join(process.cwd(), ".env.local");
+const existing = existsSync(file) ? readFileSync(file, "utf8") : "";
+const values = new Map(existing.split(/\r?\n/).filter(Boolean).map((line) => { const at = line.indexOf("="); return at < 0 ? [line, ""] : [line.slice(0, at), line.slice(at + 1)]; }));
+values.set("APP_ENV", values.get("APP_ENV") || "development");
+values.set("DATABASE_PROVIDER", values.get("DATABASE_PROVIDER") || "local");
+values.set("BETTER_AUTH_URL", values.get("BETTER_AUTH_URL") || "http://127.0.0.1:3000");
+values.set("BETTER_AUTH_SECRET", values.get("BETTER_AUTH_SECRET") || randomBytes(32).toString("base64url"));
+values.set("BOOTSTRAP_TOKEN", values.get("BOOTSTRAP_TOKEN") || randomBytes(32).toString("base64url"));
+writeFileSync(file, [...values].map(([key, value]) => `${key}=${value}`).join("\n") + "\n", { mode: 0o600 });
+console.log("Local environment is configured. The one-time account setup token is stored in .env.local; keep it private.");

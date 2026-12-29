@@ -1,0 +1,3 @@
+ALTER TABLE "settlements" ADD CONSTRAINT "settlements_amount_positive_ck" CHECK ("settlements"."amount_irr" > 0);--> statement-breakpoint
+ALTER TABLE "settlements" ADD CONSTRAINT "settlements_direction_ck" CHECK ("settlements"."direction" IN ('outflow', 'inflow'));--> statement-breakpoint
+ALTER TABLE "transaction_allocations" ADD CONSTRAINT "transaction_allocations_basis_points_ck" CHECK ("transaction_allocations"."basis_points" BETWEEN 1 AND 10000);

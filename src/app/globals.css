@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@font-face { font-family: "IRANYekanXFaNum"; src: url("/fonts/IRANYekanXFaNum-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "IRANYekanXFaNum"; src: url("/fonts/IRANYekanXFaNum-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IRANYekanXFaNum"; src: url("/fonts/IRANYekanXFaNum-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IRANYekanXFaNum"; src: url("/fonts/IRANYekanXFaNum-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IRANYekanXFaNum"; src: url("/fonts/IRANYekanXFaNum-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+:root { --background: 0 0% 100%; --foreground: 240 20% 6%; --card: 0 0% 100%; --card-foreground: 240 20% 6%; --primary: 211 100% 45%; --primary-foreground: 0 0% 100%; --muted: 240 5% 96%; --muted-foreground: 240 5% 42%; --border: 240 5% 92%; --input: 240 5% 87%; --ring: 211 100% 45%; --surface: 240 5% 96%; --blue-soft: 214 100% 96%; }
+* { box-sizing: border-box; }
+html { background: hsl(var(--background)); }
+body { margin: 0; font-family: "IRANYekanXFaNum", Tahoma, sans-serif; background: hsl(var(--background)); color: hsl(var(--foreground)); font-feature-settings: "kern", "liga"; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; }
+.select-chevron { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 1rem center; background-size: 1rem; padding-left: 3rem; padding-right: 1rem; }

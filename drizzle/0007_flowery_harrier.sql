@@ -1,0 +1,1 @@
+ALTER TABLE "transactions" ADD CONSTRAINT "transactions_transfer_accounts_distinct_ck" CHECK ("transactions"."source_financial_account_id" IS NULL OR "transactions"."destination_financial_account_id" IS NULL OR "transactions"."source_financial_account_id" <> "transactions"."destination_financial_account_id");
